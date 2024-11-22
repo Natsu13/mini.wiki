@@ -62,6 +62,17 @@ You can use this atributes
 
 This method save the current state of the model in table, when you dont provide primaryKey it will create new entry in table and set the primaryKey value to new row id
 
+You can simply create new row in Table like this
+```php
+$user = new db\User();
+$user->login = "test";
+$user->password = sha1("pass");
+$user->email = "test@test.cz";
+$user->save();
+```
+
+And this will create new row in Table `users` with this data that you provided if you then print `$user->id` you will see the id of the created row.
+
 ## Method `public static function where($condition, $params = []): QueryBuilder`
 
 This method create new instance of `QueryBuilder` that allow you to build SQL query in PHP
