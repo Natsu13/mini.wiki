@@ -8,12 +8,12 @@ How it works?
 Simply just import the model in your page
 
 ```php
-require_once "./models/user.php";
+use Models\User;
 ```
 
 Then you can use by like 
 ```php
-db\User::findById(1);
+User::findById(1);
 ```
 
 `findById` method is standart method that every model have, because every model inherits from `abstract class Model`
@@ -28,7 +28,7 @@ SELECT * FROM users WHERE id = :id
 
 How the method know name of the table and primary key? Simply you can define it in your model, here is example of User model
 ```php
-namespace db;
+namespace Models;
 
 use Database;
 
@@ -64,7 +64,7 @@ This method save the current state of the model in table, when you dont provide 
 
 You can simply create new row in Table like this
 ```php
-$user = new db\User();
+$user = new User();
 $user->login = "test";
 $user->password = sha1("pass");
 $user->email = "test@test.cz";
@@ -80,7 +80,7 @@ This method create new instance of `QueryBuilder` that allow you to build SQL qu
 Here is example of the query builder from model
 
 ```php
-$builder = db\User::where("login = 'admin'")
+$builder = User::where("login = 'admin'")
    ->where("id = :id", [":id" => 1])->limit(10);
 ```
 
