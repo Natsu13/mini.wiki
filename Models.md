@@ -48,7 +48,7 @@ class User extends \Model {
     public string $email;
 
     /**
-     * @belongsTo("Permission")
+     * @hasOne("Permission")
      */
     private function permission() { }
 }
