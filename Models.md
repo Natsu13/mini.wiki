@@ -115,3 +115,7 @@ You don't need to use where on model if you want to create custom query it's jus
 $builder = new QueryBuilder($obj->database->getConnection(), static::$table);
 return $builder->where($condition, $params);
 ```
+
+## Method `protected function onCreated()`
+
+You can create this method in your model when you want to make some changes in model, like fill empty values when the model is created
