@@ -94,6 +94,10 @@ $user->save();
 
 And this will create new row in Table `users` with this data that you provided if you then print `$user->id` you will see the id of the created row.
 
+## Method `public function delete(): bool`
+
+This will delete the model from database by it's primary key
+
 ## Method `public static function where($condition, $params = []): QueryBuilder`
 
 This method create new instance of `QueryBuilder` that allow you to build SQL query in PHP
