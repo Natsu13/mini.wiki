@@ -11,7 +11,7 @@ This framwork provide you with simple user service it can login, register, get c
 | isAuthentificated(): bool | Return true if user is loged in |
 | login(string $login, string $password): UserServiceLogin | Login user with login and password |
 | logout() | Logout current user |
-| current(): ?db\User | Return current loged in user |
+| current(): ?Models\User | Return current loged in user |
 
 ## UserServiceCheck
 The method `check` and `register` can return this enum `UserServiceCheck`  
