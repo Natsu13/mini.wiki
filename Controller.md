@@ -62,6 +62,8 @@ With this method you can return json as response
 return $this->json(["hello" => "article"]);
 ```
 
+## How to process the controller
+
 When you want to process the controller action you must call `$router->tryProcessController()`
 
 This method return true if no controller action is provided
