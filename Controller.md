@@ -1,0 +1,61 @@
+This mini framework support controllers for easy page making
+
+This is example of the controller class
+
+```php
+<?php
+namespace Controllers;
+
+class Article extends \Controller {
+    private \UserService $userService;
+
+    public function ___construct(\UserService $userService) {
+        $this->userService = $userService;        
+    }
+
+    public function index(int $id) {
+        $article = \Models\Article::findById($id);
+        return $this->view("index", ["id" => $id, "article" => $article]);
+    }
+
+    public function apiTest() {
+        return $this->json(["hello" => "article"]);
+    }
+}
+```
+
+In the ____construct_ method you can get all the registered class by inject
+
+Then you can define any action by method default action of the controller is index
+
+Then you can just simply add this route
+
+```php
+$router->add("article/<id>", [Controllers\Article::class]);
+```
+
+And when you go to "_article/10_" then the method index with `$id = 10` will be called
+
+| Source   	| Priority 	|                                   	|
+|----------	|----------	|-----------------------------------	|
+| $_GET    	| 1        	| Variable from url query "?page=1" 	|
+| $_POST   	| 2        	| Variable from post "forms"        	|
+| $_SERVER 	| 3        	| Server variables                  	|
+| $_FILES  	| 4        	| Sended file                       	|
+| default  	| 5        	| Default variable if specified     	|
+
+## function view($name, $model = null)
+
+With this method you can render "_view_" with given model
+
+```php
+return $this->view("index", ["id" => $id, "article" => $article]);
+```
+
+## function json(mixed $object)
+
+With this method you can return json as response
+
+```php
+return $this->json(["hello" => "article"]);
+```
