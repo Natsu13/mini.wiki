@@ -58,6 +58,8 @@ return $this->view("index", ["id" => $id, "article" => $article]);
 
 With this method you can return json as response
 
+**This method will clean the page and render only the provided json**
+
 ```php
 return $this->json(["hello" => "article"]);
 ```
