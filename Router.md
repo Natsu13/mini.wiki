@@ -9,6 +9,7 @@ $router->add("logout", function($args) use($userService, $router) {
     $userService->logout();
     $router->redirect("/");
 });
+$router->add("article/<id>", [Controllers\Article::class]);
 ```
 
 ## Default route
@@ -41,3 +42,14 @@ $router->add("article-<id=1>[/<action=view>]", "page=article&id=<id>&action=<act
 Then when we go to page `/article-5` the data will be `["page" => "article", "id" => 5, "action" => "view"]`
 
 But we can now go to `/article-15/edit` to for example edit the page and the data will be then `["page" => "article", "id" => 5, "action" => "edit"]`
+
+## Controller router
+
+This mini framework support _controllers_
+
+```php
+$router->add("article/<id>", [Controllers\Article::class]);
+$router->add("article/<action>/<id>", "view=article&action=<action>&id=<id>");
+```
+
+You must speficy the parametr by array first must be **controller class** and the second is method in the controller default that you dont need to specify is `index`
