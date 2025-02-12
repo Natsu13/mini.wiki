@@ -1,3 +1,7 @@
+**If you dont want to use this feature you can comment the define at top of the library.php "USE_USERS" then you can remove the models/user and models/permission**
+
+***
+
 This framwork provide you with simple user service it can login, register, get current, ...
 
 | Method  | Description |
