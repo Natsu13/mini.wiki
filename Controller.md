@@ -2,6 +2,8 @@ This mini framework support controllers for easy page making
 
 This is example of the controller class
 
+**Every controller must be placed inside "controllers" folder!**
+
 ```php
 <?php
 namespace Controllers;
