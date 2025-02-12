@@ -1,13 +1,15 @@
 This framework using service container for providing service
 
 The list of the available services
-| Name  | Lifetim | Meaning |
-| ------------- | ------------- | ------------- |
-| Router | Singleton | This service handling routing  |
-| Page | Singleton | For simple draw part of the pages  |
-| Layout | Singleton | Rendering .view templates |
-| Database | Singleton | Providing connection to database |
-| UserService | Singleton | Handling users like login, register, current |
+| Name  | Lifetim | Meaning | Required |
+| ------------- | ------------- | ------------- | -------- |
+| Router | Singleton | This service handling routing  | |
+| Page | Singleton | For simple draw part of the pages  | |
+| Layout | Singleton | Rendering .view templates | |
+| Database | Singleton | Providing connection to database | |
+| UserService | Singleton | Handling users like login, register, current | USE_USERS |
+| Request | Singleton  | Handle requests | |
+| Response| Singleton  | Handle response | |
 
 There is currently this types of lifetime: Singleton, NewInstance and LazyLoading
 
