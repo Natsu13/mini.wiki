@@ -61,3 +61,17 @@ With this method you can return json as response
 ```php
 return $this->json(["hello" => "article"]);
 ```
+
+When you want to process the controller action you must call `$router->tryProcessController()`
+
+This method return true if no controller action is provided
+
+Then you can simply do this
+
+```php
+echo "<body>";
+if(!$router->tryProcessController()) {
+   echo "No controller was called";
+}
+echo "</body>";
+```
