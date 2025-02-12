@@ -49,7 +49,7 @@ This mini framework support _controllers_
 
 ```php
 $router->add("article/<id>", [Controllers\Article::class]);
-$router->add("article/<action>/<id>", "view=article&action=<action>&id=<id>");
+$router->add("article/edit/<id>", [Controllers\Article::class, "edit"]);
 ```
 
 You must speficy the parametr by array first must be **controller class** and the second is method in the controller default that you dont need to specify is `index`
