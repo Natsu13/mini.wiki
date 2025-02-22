@@ -46,9 +46,11 @@ And when you go to "_article/10_" then the method index with `$id = 10` will be 
 | $_FILES  	| 4        	| Sended file                       	|
 | default  	| 5        	| Default variable if specified     	|
 
-## function view($name, $model = null)
+## function view($name, $model = null, $clearContent = false)
 
 With this method you can render "_view_" with given model
+
+_if you set `$clearContent` to `true` it will clear content before render of the layout like `component` method_
 
 ```php
 return $this->view("index", ["id" => $id, "article" => $article]);
@@ -63,6 +65,10 @@ With this method you can return json as response
 ```php
 return $this->json(["hello" => "article"]);
 ```
+
+## function component($name, $model = null)
+
+This method work like `view` method, but it will clear content before render the view soo you can use it for partial view with ajax for example
 
 ## How to process the controller
 
