@@ -10,6 +10,12 @@ $router->add("logout", function($args) use($userService, $router) {
     $router->redirect("/");
 });
 $router->add("article/<id>", [Controllers\Article::class]);
+$router->add("unit[<type>]/<action>/<id>", [Controllers\Unit::class, function($args){
+    if($args["type"] == null){
+        return $args["action"];
+    }
+    return $args["type"] . $args["action"];
+}]);
 ```
 
 ## Default route
@@ -53,3 +59,5 @@ $router->add("article/edit/<id>", [Controllers\Article::class, "edit"]);
 ```
 
 You must speficy the parametr by array first must be **controller class** and the second is method in the controller default that you dont need to specify is `index`
+
+You can define the method with callback, the callback get all arguments and is expected to return `string` or `null`
